@@ -1,0 +1,71 @@
+
+[include]
+files = ["keybindings.toml", "windowrules.toml"]
+
+[include.optional]
+files = ["noctalia.toml"]
+
+# =============================================================================
+
+[general]
+autostart = ["noctalia",
+			 "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP",
+			 "gnome-keyring-daemon --start --components=secrets"
+			 ]
+# xwayland = false
+# Sharp X11 apps and games on scaled outputs; they see physical resolutions.
+xwayland_native_resolution = true
+show_cheatsheet = false
+# Umbriel announces the X11 interface scale and cursor theme through XSETTINGS.
+# Turn this off to run your own manager, such as xsettingsd.
+# xwayland_xsettings = false
+# Select the monitor X11 games use as primary, using a connector or monitor identity from `umbriel outputs`.
+# xwayland_primary_output = "DP-1"
+# NVIDIA outputs without explicit synchronization wait for GPU rendering by default.
+# Disable this workaround if it causes stuttering or frame drops.
+# nvidia_sync_workaround = false
+# Modal dialogs hang on their parent window and follow it. Turn this off to keep them ordinary windows.
+# attach_modal_dialogs = false
+# [screencast]
+# disable_dynamic_confirmation = true
+
+# ==============================================================================
+#
+[output.HDMI-A-1]
+# mode = "3440x1440@99.982"
+# position = [0, 0]
+scale = 1.25
+# vrr = "fullscreen"
+# hdr = "auto"
+# sdr_transfer = "gamma22" # Or "srgb" for piecewise SDR decoding in HDR.
+# color_profile = "edid" # Or an ICC path. sdr_gamut = "srgb" enables SDR LUT mapping and optional vcgt calibration.
+# sdr_gamut = "srgb" # Map untagged SDR into the panel gamut; "native" stages no mapping.
+
+# ==============================================================================
+# Appearance
+#
+[appearance.blur]
+radius = 3
+
+# ==============================================================================
+# Input
+
+# [input]
+# x11_input_allow = false # true lets any X11 app control the desktop without a prompt
+#
+[input.keyboard]
+numlock_toggle = true
+
+# Focus can follow the pointer across tiled, floating, and pinned windows.
+#
+[input.focus]
+follows_mouse = "sloppy" # "off", "sloppy", or "always"; always also refocuses after layout and workspace changes.
+# hover_raises = false # Hover focuses only; clicks and keybinds raise.
+# refocus_raises = false # Refocused windows (workspace/output switches, unfocusing layers, etc) only focus and do not raise the window.
+
+[input.cursor]
+size = 24
+theme = "Breeze_Light"
+
+[effects]
+cursor = ""
