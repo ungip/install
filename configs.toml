@@ -1,0 +1,36 @@
+[pacman]
+path = "/etc/test/pacman.conf"
+content = '''
+[options]
+Color
+VerbosePkgLists
+ParallelDownloads = 10
+ILoveCandy
+'''
+
+[yazi]
+path = "~/.config/yazi/test.toml"
+content = '''
+[mgr]
+show_hidden = true
+
+[opener]
+edit = [
+	{ run = "micro %s", block = true, for = "unix" }
+]
+'''
+
+[fish]
+path = "~/.config/fish/test.test"
+content = '''
+set -U fish_greeting
+
+function y
+	set tmp (mktemp -t "yazi-cwd.XXXXXX")
+	command yazi $argv --cwd-file="$tmp"
+	if read -z cwd < "$tmp"; and [ "$cwd" != "$PWD" ]; and test -d "$cwd"
+		builtin cd -- "$cwd"
+	end
+	command rm -f -- "$tmp"
+end
+'''
