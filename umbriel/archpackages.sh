@@ -15,6 +15,8 @@ install=(
     wireplumber
     pipewire-pulse
     ddcutil
+    power-profiles-daemon
+    ufw
     cifs-utils
     nfs-utils
     gvfs
