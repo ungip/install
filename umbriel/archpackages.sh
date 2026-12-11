@@ -10,10 +10,16 @@ install=(
     libva-intel-driver
     mesa
     vulkan-intel
+    networkmanager
     pipewire
     wireplumber
     pipewire-pulse
     ddcutil
+    cifs-utils
+    nfs-utils
+    gvfs
+    gvfs-smb
+    gvfs-nfs
     nwg-look
     google-chrome
     bluez
@@ -21,6 +27,16 @@ install=(
     noctalia
     noctalia-greeter
     umbriel
+    luciole
+    gnome-keyring
+    seahorse
+    wl-clipboard
+    cups
+    cups-filters
+    ghostscript
+    brother-mfc-l2700dw
+    brscan4
+    simple-scan
 )
 
 yay -S --noconfirm --needed "${install[@]}"
