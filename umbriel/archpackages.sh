@@ -1,6 +1,7 @@
 install=(
     7zip
     brother-mfc-l2700dw
+    breeze-cursors
     brscan4
     btop
     cifs-utils
