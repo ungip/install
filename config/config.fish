@@ -2,6 +2,10 @@ if status is-interactive
 # Commands to run in interactive sessions can go here
 end
 
+alias ll="lsd -la"
+alias la="lsd -la"
+alias cd..="cd .."
+
 set -U fish_greeting
 
 function y
