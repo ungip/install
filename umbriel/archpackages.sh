@@ -10,13 +10,7 @@ install=(
     libva-intel-driver
     mesa
     vulkan-intel
-    networkmanager
-    pipewire
-    wireplumber
-    pipewire-pulse
     ddcutil
-    power-profiles-daemon
-    ufw
     cifs-utils
     nfs-utils
     gvfs
@@ -24,8 +18,6 @@ install=(
     gvfs-nfs
     nwg-look
     google-chrome
-    bluez
-    bluez-utils
     noctalia
     noctalia-greeter
     umbriel
@@ -33,9 +25,6 @@ install=(
     gnome-keyring
     seahorse
     wl-clipboard
-    cups
-    cups-filters
-    ghostscript
     brother-mfc-l2700dw
     brscan4
     simple-scan
