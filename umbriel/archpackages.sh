@@ -1,33 +1,34 @@
 install=(
-    fish
-    lsd
-    micro
-    fastfetch
-    btop
     7zip
-    yazi
-    intel-media-driver
-    libva-intel-driver
-    mesa
-    vulkan-intel
-    ddcutil
-    cifs-utils
-    nfs-utils
-    gvfs
-    gvfs-smb
-    gvfs-nfs
-    nwg-look
-    google-chrome
-    noctalia
-    noctalia-greeter
-    umbriel
-    luciole
-    gnome-keyring
-    seahorse
-    wl-clipboard
     brother-mfc-l2700dw
     brscan4
+    btop
+    cifs-utils
+    ddcutil
+    fastfetch
+    fish
+    foot
+    gnome-keyring
+    google-chrome
+    gvfs
+    gvfs-nfs
+    gvfs-smb
+    intel-media-driver
+    libva-intel-driver
+    lsd
+    luciole
+    mesa
+    micro
+    nfs-utils
+    noctalia
+    noctalia-greeter
+    nwg-look
+    seahorse
     simple-scan
+    umbriel
+    vulkan-intel
+    wl-clipboard
+    yazi
 )
 
 yay -S --noconfirm --needed "${install[@]}"
