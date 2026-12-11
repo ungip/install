@@ -1,5 +1,6 @@
 install=(
     7zip
+    adw-gtk-theme
     brother-mfc-l2700dw
     breeze-cursors
     brscan4
