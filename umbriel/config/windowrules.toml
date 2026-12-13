@@ -16,17 +16,28 @@ default_width_fraction = 0.667
 # ==============================================================================
 # Window rules
 
+#General
+[[window_rule]]
+match.is_floating = true
+title_bar = "on"
+
 [[window_rule]]
 default_floating_size = { width = 0.4, height = 0.6 }
 
 [[window_rule]]
-match.app_id = "^google-chrome$"
-default_floating_size = { width = 0.667, height = 1 }
+match.is_alone = true
+default_scrolling_extent = 0.667
 
 [[window_rule]]
 match.is_dialog = true
 default_floating = true
 default_floating_size = { width = 0.4, height = 0.6 }
+
+# Apps
+[[window_rule]]
+match.app_id = "^google-chrome$"
+default_floating_size = { width = 0.667, height = 0.99 }
+default_position = { x = 0, y = 0, anchor = "center" }
 
 [[window_rule]]
 match.app_id ="^xdg-desktop-portal-gtk$"
@@ -34,8 +45,11 @@ default_floating = true
 default_floating_size = { width = 0.4, height = 0.6 }
 
 [[window_rule]]
-match.is_alone = true
-default_scrolling_extent = 0.667
+match.app_id ="^org.gnome.Calculator$"
+default_floating = true
+default_floating_size_px = { width = 360, height = 616 }
+default_pinned = true
+
 
 # Built in ***************************
 [[window_rule]]
