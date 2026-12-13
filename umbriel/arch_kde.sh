@@ -1,6 +1,5 @@
 install=(
     7zip
-    adw-gtk-theme
     brother-mfc-l2700dw
     breeze-cursors
     brscan4
@@ -10,7 +9,6 @@ install=(
     fastfetch
     fish
     foot
-    gnome-keyring
     google-chrome
     gvfs
     gvfs-nfs
@@ -18,15 +16,11 @@ install=(
     intel-media-driver
     libva-intel-driver
     lsd
-    luciole
     mesa
     micro
     nfs-utils
     noctalia
     noctalia-greeter
-    nwg-look
-    seahorse
-    simple-scan
     umbriel
     vulkan-intel
     wl-clipboard

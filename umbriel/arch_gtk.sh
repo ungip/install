@@ -1,0 +1,39 @@
+install=(
+    7zip
+    adw-gtk-theme
+    brother-mfc-l2700dw
+    breeze-cursors
+    brscan4
+    btop
+    cifs-utils
+    cups
+    ddcutil
+    fastfetch
+    fish
+    foot
+    ghostscript
+    gnome-keyring
+    google-chrome
+    gvfs
+    gvfs-nfs
+    gvfs-smb
+    intel-media-driver
+    libva-intel-driver
+    lsd
+    luciole
+    mesa
+    micro
+    nfs-utils
+    noctalia
+    noctalia-greeter
+    nwg-look
+    sane
+    seahorse
+    simple-scan
+    umbriel
+    vulkan-intel
+    wl-clipboard
+    yazi
+)
+
+yay -S --noconfirm --needed "${install[@]}"
