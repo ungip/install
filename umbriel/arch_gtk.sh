@@ -1,24 +1,23 @@
 install=(
     7zip
-    adw-gtk-theme
-    brother-mfc-l2700dw
+    adw-gtk-theme #GTK Theme für nwg-look
+    baobab #GTK Filelight
     breeze-cursors
+    brother-mfc-l2700dw
     brscan4
     btop
     cifs-utils
-    cups
     ddcutil
     fastfetch
     fish
     foot
-    ghostscript
+    gnome-calculator
     gnome-keyring
     google-chrome
-    gvfs
-    gvfs-nfs
-    gvfs-smb
+    # gvfs gvfs-nfs gvfs-smb (File Share with Luciole)
     intel-media-driver
     libva-intel-driver
+    loupe #GTK Bildviewer
     lsd
     luciole
     mesa
@@ -27,8 +26,10 @@ install=(
     noctalia
     noctalia-greeter
     nwg-look
+    papers #GTK Documentviewer
+    plezy #jellyfin media player
     sane
-    seahorse
+    seahorse #Passwort Manager
     simple-scan
     umbriel
     vulkan-intel
