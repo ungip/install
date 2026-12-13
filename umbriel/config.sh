@@ -8,3 +8,4 @@ mkdir -p ~/.config/foot && cp -Rf ../config/foot.ini ~/.config/foot
 sudo cp -Rf ../config/greetd.toml /etc/greetd/config.toml
 sudo systemctl enable greetd.service
 sudo brsaneconfig4 -a name=BrotherMFCL2700DW model=MFC-L2700DW ip=192.168.1.28
+chsh -s /usr/bin/fish

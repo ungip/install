@@ -1,5 +1,5 @@
 #!/bin/sh
 
 . ./yay.sh
-. ./arch_gtk.sh
+. ./arch_kde.sh
 . ./config.sh
