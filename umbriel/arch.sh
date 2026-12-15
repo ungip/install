@@ -11,6 +11,7 @@ install=(
     fastfetch
     fish
     foot
+    github-cli
     gnome-calculator
     gnome-keyring
     google-chrome
