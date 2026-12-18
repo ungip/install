@@ -2,18 +2,21 @@
 # Funktioniert aus jedem Ordner (wechselt ins Skript-Verzeichnis)
 CDPATH= cd -- "$(dirname -- "$0")" || exit 1
 
-# Erweiterbar: "Titel|./skript.sh" oder "Kategorie|" als Ueberschrift
+# Erweiterbar: "Titel|./skript.sh", "Titel|yay -S --needed pkg" oder "Kategorie|"
 ITEMS=(
   "Packages|"
   "Umbriel|umbriel/install.sh"
   "Hyprland|hyprland/install.sh"
+  "Apps|"
+  "Zed editor|yay -S --needed zed"
   "Config|"
   "Fonts|config/fonts.sh"
   "Brother MFC-L2700DW|config/brother.sh"
   "Synology Media SMB mount|config/syno.sh"
   "Dotfiles|"
-  "Clone dotfiles folder|./dotfiles.sh"
+  "Clone dotfiles folder|cd .. && git clone https://github.com/ungip/dotfiles && cd dotfiles"
 )
+run_item() { case "$1" in *" "*) eval "$1" ;; *.sh) . "$1" ;; *) [ -f "$1" ] && . "$1" || eval "$1" ;; esac; }
 SEL=(); for i in "${!ITEMS[@]}"; do [ -n "${ITEMS[$i]#*|}" ] && SEL[i]=1 || SEL[i]=0; done
 CUR=0
 move() {
@@ -27,15 +30,15 @@ printf "\033[?25l"
 
 while true; do
   clear
-  printf "=== Arch Setup ===\n"
+  printf "=== Arch Setup Checkliste ===\n"
   for i in "${!ITEMS[@]}"; do
-    IFS='|' read -r label script <<< "${ITEMS[$i]}"
-    if [ -z "$script" ]; then printf "\n  \033[1m%s\033[0m\n" "$label"; continue; fi
+    IFS='|' read -r label cmd <<< "${ITEMS[$i]}"
+    if [ -z "$cmd" ]; then printf "\n  \033[1m%s\033[0m\n" "$label"; continue; fi
     [ "${SEL[$i]}" -eq 1 ] && mark="x" || mark=" "
     if [ "$i" -eq "$CUR" ]; then
-      printf "  \033[1;36m> [%s] %s\033[0m (%s)\n" "$mark" "$label" "$script"
+      printf "  \033[1;36m> [%s] %s\033[0m\n" "$mark" "$label"
     else
-      printf "    [%s] %s (%s)\n" "$mark" "$label" "$script"
+      printf "    [%s] %s\n" "$mark" "$label"
     fi
   done
   printf "\n  [Leertaste] Markieren   [a] Alles an/aus   [Enter] Starten   [q] Ende\n"
@@ -51,7 +54,7 @@ while true; do
     "")
       printf "\033[?25h"; clear
       for i in "${!ITEMS[@]}"; do
-        if [ "${SEL[$i]}" -eq 1 ] && [ -n "${ITEMS[$i]#*|}" ]; then . "${ITEMS[$i]#*|}"; fi
+        if [ "${SEL[$i]}" -eq 1 ] && [ -n "${ITEMS[$i]#*|}" ]; then run_item "${ITEMS[$i]#*|}"; fi
       done
       read -rp $'\nFertig. [Enter]...' _
       printf "\033[?25l" ;;
