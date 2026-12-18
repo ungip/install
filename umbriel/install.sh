@@ -2,4 +2,5 @@
 
 . ./yay.sh
 . ./arch.sh
-. ./config.sh
+. ./greetd.sh
+chsh -s /usr/bin/fish
